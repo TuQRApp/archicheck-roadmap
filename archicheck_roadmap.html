@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArchiCheck — Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F4F3EE;color:#1a1a1a;font-size:14px}
+:root{
+  --azul:#1A3C5E;--azul-cl:#D6E4F0;--azul-md:#378ADD;
+  --morado:#4A3580;--morado-cl:#E8E6F8;
+  --teal:#0F6E56;--teal-cl:#D8F0EA;
+  --amber:#7A4200;--amber-cl:#FDF0D8;
+  --verde:#1E6B3A;--verde-cl:#E2F4E8;
+  --rojo:#8B1E1E;--rojo-cl:#FAEAEA;
+  --gris:#5F5E5A;--gris-cl:#F1EFE8;
+  --borde:#E0DDD5;
+}
+
+/* HEADER */
+header{background:var(--azul);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+header h1{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+header span{font-size:12px;opacity:0.6}
+.header-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.badge-header{background:rgba(255,255,255,0.15);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;border:none;color:#fff}
+.badge-header:hover{background:rgba(255,255,255,0.25)}
+
+/* TABS */
+.tabs{display:flex;gap:0;padding:0 24px;background:#fff;border-bottom:1px solid var(--borde)}
+.tab{padding:12px 18px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--gris);transition:all .15s}
+.tab:hover{color:var(--azul)}
+.tab.active{color:var(--azul);border-bottom-color:var(--azul)}
+
+/* TOOLBAR */
+.toolbar{padding:12px 24px;display:flex;gap:8px;align-items:center;background:#fff;border-bottom:1px solid var(--borde)}
+.toolbar select,.toolbar input{padding:6px 10px;border:1px solid var(--borde);border-radius:6px;font-size:13px;background:#fff;color:#1a1a1a;outline:none}
+.toolbar select:focus,.toolbar input:focus{border-color:var(--azul-md)}
+.progress-bar{flex:1;max-width:220px;background:#E0DDD5;border-radius:99px;height:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.progress-label{font-size:12px;color:var(--gris)}
+
+/* MAIN */
+main{padding:20px 24px;max-width:1200px;margin:0 auto}
+
+/* RAMA HEADER */
+.rama{margin-bottom:32px}
+.rama-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 14px;border-radius:8px;cursor:pointer;user-select:none}
+.rama-header:hover{opacity:0.9}
+.rama-tec{background:var(--azul);color:#fff}
+.rama-fun{background:var(--morado);color:#fff}
+.rama-icon{font-size:18px}
+.rama-title{font-size:15px;font-weight:600}
+.rama-count{font-size:12px;opacity:0.7;margin-left:auto}
+.rama-toggle{font-size:18px;opacity:0.7;margin-left:8px}
+
+/* FASE */
+.fase{margin-bottom:20px}
+.fase-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer}
+.fase-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.fase-name{font-size:13px;font-weight:600;color:#1a1a1a}
+.fase-prog{font-size:11px;color:var(--gris);margin-left:auto}
+.fase-toggle{font-size:14px;color:var(--gris);margin-left:6px}
+
+/* TAREAS */
+.tareas{display:flex;flex-direction:column;gap:4px;padding-left:8px}
+.tarea{border:1px solid var(--borde);border-radius:8px;background:#fff;overflow:hidden}
+.tarea-head{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer}
+.tarea-head:hover{background:#FAFAF8}
+.check{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--borde);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .15s}
+.check.done{background:var(--teal);border-color:var(--teal);color:#fff;font-size:11px}
+.check.progress{background:var(--amber-cl);border-color:var(--amber);color:var(--amber);font-size:11px}
+.tarea-title{font-size:13px;font-weight:500;flex:1;line-height:1.4}
+.tarea-title.done{text-decoration:line-through;color:var(--gris)}
+.badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500;flex-shrink:0}
+.badge-todo{background:var(--gris-cl);color:var(--gris)}
+.badge-prog{background:var(--amber-cl);color:var(--amber)}
+.badge-done{background:var(--verde-cl);color:var(--verde)}
+.badge-block{background:var(--rojo-cl);color:var(--rojo)}
+.tarea-expand{font-size:14px;color:var(--gris);margin-left:4px}
+
+/* SUBTAREAS */
+.subtareas{padding:0 14px 10px 42px;display:flex;flex-direction:column;gap:3px}
+.subtarea{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:5px;cursor:pointer}
+.subtarea:hover{background:var(--gris-cl)}
+.sub-check{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--borde);flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .15s}
+.sub-check.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.sub-title{font-size:12px;color:#333;line-height:1.4}
+.sub-title.done{text-decoration:line-through;color:var(--gris)}
+
+/* ESTADO KANBAN */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.col{background:var(--gris-cl);border-radius:10px;padding:12px}
+.col-header{font-size:12px;font-weight:600;color:var(--gris);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.col-dot{width:8px;height:8px;border-radius:50%}
+.kcard{background:#fff;border:1px solid var(--borde);border-radius:7px;padding:10px;margin-bottom:6px;font-size:12px;cursor:default}
+.kcard-title{font-weight:500;color:#1a1a1a;margin-bottom:4px;line-height:1.4}
+.kcard-rama{font-size:10px;color:var(--gris)}
+.kcard-rama.tec{color:var(--azul)}
+.kcard-rama.fun{color:var(--morado)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:14px;text-align:center}
+.stat-num{font-size:28px;font-weight:600;color:var(--azul)}
+.stat-label{font-size:11px;color:var(--gris);margin-top:2px}
+
+/* OCULTO */
+.hidden{display:none}
+
+/* EXPORT */
+.export-btn{background:var(--teal);color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer}
+.export-btn:hover{opacity:0.85}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="rama-icon">🏗</div>
+  <div>
+    <h1>ArchiCheck — Roadmap</h1>
+    <span>Pipeline ML + análisis normativo OGUC/LGUC/PRC</span>
+  </div>
+  <div class="header-right">
+    <button class="badge-header" onclick="expandAll()">Expandir todo</button>
+    <button class="badge-header" onclick="collapseAll()">Colapsar</button>
+    <button class="export-btn" onclick="exportCSV()">↓ Exportar CSV</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('roadmap')">📋 Roadmap</div>
+  <div class="tab" onclick="showTab('kanban')">🗂 Kanban</div>
+  <div class="tab" onclick="showTab('stats')">📊 Progreso</div>
+</div>
+
+<div class="toolbar">
+  <select onchange="filterRama(this.value)">
+    <option value="all">Todas las ramas</option>
+    <option value="tec">⚙️ Técnica</option>
+    <option value="fun">🎯 Funcional</option>
+  </select>
+  <select onchange="filterEstado(this.value)">
+    <option value="all">Todos los estados</option>
+    <option value="todo">Por hacer</option>
+    <option value="prog">En progreso</option>
+    <option value="done">Completado</option>
+    <option value="block">Bloqueado</option>
+  </select>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  <span class="progress-label" id="prog-label"></span>
+</div>
+
+<main id="main-content">
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- VISTA ROADMAP -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="view-roadmap">
+
+<!-- RAMA TÉCNICA -->
+<div class="rama" data-rama="tec" id="rama-tec">
+  <div class="rama-header rama-tec" onclick="toggleRama('tec')">
+    <span class="rama-icon">⚙️</span>
+    <span class="rama-title">Rama Técnica — Pipeline ML + Backend</span>
+    <span class="rama-count" id="count-tec"></span>
+    <span class="rama-toggle" id="toggle-tec">▼</span>
+  </div>
+  <div id="body-tec">
+
+    <!-- FASE T1 -->
+    <div class="fase" data-fase="T1">
+      <div class="fase-header" onclick="toggleFase('T1')">
+        <div class="fase-dot" style="background:#378ADD"></div>
+        <span class="fase-name">T1 — Ingesta y preprocesamiento</span>
+        <span class="fase-prog" id="prog-T1"></span>
+        <span class="fase-toggle" id="ftog-T1">▼</span>
+      </div>
+      <div class="tareas" id="tareas-T1">
+        <div class="tarea" data-id="T1.1" data-rama="tec" data-estado="done">
+          <div class="tarea-head" onclick="toggleSub('T1.1')">
+            <div class="check done" onclick="cycleEstado(event,'T1.1')">✓</div>
+            <span class="tarea-title done">T1.1 Recepción de archivos — PDF, imagen, DXF</span>
+            <span class="badge badge-done">Completado</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T1.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T1.1.a')"><div class="sub-check done" id="sc-T1.1.a">✓</div><span class="sub-title done">Upload desde frontend a Cloudflare R2</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T1.1.b')"><div class="sub-check done" id="sc-T1.1.b">✓</div><span class="sub-title done">Validación de formato y tamaño máximo</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T1.1.c')"><div class="sub-check done" id="sc-T1.1.c">✓</div><span class="sub-title done">Bloqueo de DWG/DXF con instrucción de exportación</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="T1.2" data-rama="tec" data-estado="done">
+          <div class="tarea-head" onclick="toggleSub('T1.2')">
+            <div class="check done" onclick="cycleEstado(event,'T1.2')">✓</div>
+            <span class="tarea-title done">T1.2 Preprocesamiento OpenCV</span>
+            <span class="badge badge-done">Completado</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T1.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T1.2.a')"><div class="sub-check done" id="sc-T1.2.a">✓</div><span class="sub-title done">Rectificación de perspectiva (Hough Transform)</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T1.2.b')"><div class="sub-check done" id="sc-T1.2.b">✓</div><span class="sub-title done">Binarización adaptativa Otsu</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T1.2.c')"><div class="sub-check done" id="sc-T1.2.c">✓</div><span class="sub-title done">Limpieza morfológica y exportación a 300 dpi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE T2 -->
+    <div class="fase" data-fase="T2">
+      <div class="fase-header" onclick="toggleFase('T2')">
+        <div class="fase-dot" style="background:#4A3580"></div>
+        <span class="fase-name">T2 — Segmentación con U-Net + MLSTRUCT-FP</span>
+        <span class="fase-prog" id="prog-T2"></span>
+        <span class="fase-toggle" id="ftog-T2">▼</span>
+      </div>
+      <div class="tareas" id="tareas-T2">
+        <div class="tarea" data-id="T2.1" data-rama="tec" data-estado="prog">
+          <div class="tarea-head" onclick="toggleSub('T2.1')">
+            <div class="check progress" onclick="cycleEstado(event,'T2.1')">◑</div>
+            <span class="tarea-title">T2.1 Fine-tuning U-Net con MLSTRUCT-FP</span>
+            <span class="badge badge-prog">En progreso</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T2.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.1.a')"><div class="sub-check done" id="sc-T2.1.a">✓</div><span class="sub-title done">Descarga y exploración del dataset MLSTRUCT-FP</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.1.b')"><div class="sub-check" id="sc-T2.1.b"></div><span class="sub-title">Preparación de datos: anotaciones → máscaras PNG por clase</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.1.c')"><div class="sub-check" id="sc-T2.1.c"></div><span class="sub-title">Entrenamiento encoder ResNet-34 + decoder U-Net</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.1.d')"><div class="sub-check" id="sc-T2.1.d"></div><span class="sub-title">Validación con métricas IoU por clase</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="T2.2" data-rama="tec" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('T2.2')">
+            <div class="check" onclick="cycleEstado(event,'T2.2')"></div>
+            <span class="tarea-title">T2.2 Servicio de inferencia U-Net en GPU</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T2.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.2.a')"><div class="sub-check" id="sc-T2.2.a"></div><span class="sub-title">Tiling 512×512 con overlap 10%</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.2.b')"><div class="sub-check" id="sc-T2.2.b"></div><span class="sub-title">Reensamblado de tiles y exportación de máscaras</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T2.2.c')"><div class="sub-check" id="sc-T2.2.c"></div><span class="sub-title">Deploy en Modal.com con GPU T4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE T3 -->
+    <div class="fase" data-fase="T3">
+      <div class="fase-header" onclick="toggleFase('T3')">
+        <div class="fase-dot" style="background:#0F6E56"></div>
+        <span class="fase-name">T3 — Detección Grounding DINO + SAM 2</span>
+        <span class="fase-prog" id="prog-T3"></span>
+        <span class="fase-toggle" id="ftog-T3">▼</span>
+      </div>
+      <div class="tareas" id="tareas-T3">
+        <div class="tarea" data-id="T3.1" data-rama="tec" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('T3.1')">
+            <div class="check" onclick="cycleEstado(event,'T3.1')"></div>
+            <span class="tarea-title">T3.1 Integración Grounding DINO con prompts por categoría</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T3.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T3.1.a')"><div class="sub-check" id="sc-T3.1.a"></div><span class="sub-title">Definir prompts por categoría (puertas, ventanas, escaleras, ductos)</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T3.1.b')"><div class="sub-check" id="sc-T3.1.b"></div><span class="sub-title">Filtrado con máscaras U-Net para reducir falsos positivos</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T3.1.c')"><div class="sub-check" id="sc-T3.1.c"></div><span class="sub-title">Calibración de umbrales de confianza por clase</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="T3.2" data-rama="tec" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('T3.2')">
+            <div class="check" onclick="cycleEstado(event,'T3.2')"></div>
+            <span class="tarea-title">T3.2 Segmentación fina con SAM 2 → GeoJSON</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T3.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T3.2.a')"><div class="sub-check" id="sc-T3.2.a"></div><span class="sub-title">Box prompt de DINO → máscara SAM 2 por instancia</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T3.2.b')"><div class="sub-check" id="sc-T3.2.b"></div><span class="sub-title">Simplificación de contornos con Douglas-Peucker</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T3.2.c')"><div class="sub-check" id="sc-T3.2.c"></div><span class="sub-title">Exportación a GeoJSON con clase, confianza, bbox, centroide</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE T4 -->
+    <div class="fase" data-fase="T4">
+      <div class="fase-header" onclick="toggleFase('T4')">
+        <div class="fase-dot" style="background:#7A4200"></div>
+        <span class="fase-name">T4 — Extracción de métricas geométricas</span>
+        <span class="fase-prog" id="prog-T4"></span>
+        <span class="fase-toggle" id="ftog-T4">▼</span>
+      </div>
+      <div class="tareas" id="tareas-T4">
+        <div class="tarea" data-id="T4.1" data-rama="tec" data-estado="prog">
+          <div class="tarea-head" onclick="toggleSub('T4.1')">
+            <div class="check progress" onclick="cycleEstado(event,'T4.1')">◑</div>
+            <span class="tarea-title">T4.1 Conversión píxeles → metros y métricas por polígono</span>
+            <span class="badge badge-prog">En progreso</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T4.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.1.a')"><div class="sub-check done" id="sc-T4.1.a">✓</div><span class="sub-title done">Fórmula mpp = (escala/dpi) × 0.0254</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.1.b')"><div class="sub-check done" id="sc-T4.1.b">✓</div><span class="sub-title done">Área, perímetro, bounding box, centroide con Shapely</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.1.c')"><div class="sub-check done" id="sc-T4.1.c">✓</div><span class="sub-title done">Rectangularidad, compacidad, aspect ratio, ratio iluminación</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.1.d')"><div class="sub-check" id="sc-T4.1.d"></div><span class="sub-title">Integración en el pipeline real (hoy solo código, no conectado)</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="T4.2" data-rama="tec" data-estado="prog">
+          <div class="tarea-head" onclick="toggleSub('T4.2')">
+            <div class="check progress" onclick="cycleEstado(event,'T4.2')">◑</div>
+            <span class="tarea-title">T4.2 Métricas relacionales y agregadas (COS, CC, deslindes)</span>
+            <span class="badge badge-prog">En progreso</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T4.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.2.a')"><div class="sub-check done" id="sc-T4.2.a">✓</div><span class="sub-title done">Distancias a deslindes con LineStrings + unary_union</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.2.b')"><div class="sub-check done" id="sc-T4.2.b">✓</div><span class="sub-title done">KDTree para pares de recintos cercanos</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.2.c')"><div class="sub-check done" id="sc-T4.2.c">✓</div><span class="sub-title done">COS, CC, sup_habitable, conteos, advertencias automáticas</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.2.d')"><div class="sub-check" id="sc-T4.2.d"></div><span class="sub-title">Tests con planos reales de Ñuñoa</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="T4.3" data-rama="tec" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('T4.3')">
+            <div class="check" onclick="cycleEstado(event,'T4.3')"></div>
+            <span class="tarea-title">T4.3 Schema PostgreSQL de parámetros PRC por comuna</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T4.3">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.3.a')"><div class="sub-check" id="sc-T4.3.a"></div><span class="sub-title">Tabla zonas_prc (comuna, zona, cos_max, cc_max, altura_max, dist_deslinde)</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.3.b')"><div class="sub-check" id="sc-T4.3.b"></div><span class="sub-title">Carga inicial con datos de Ñuñoa, Santiago, Providencia</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T4.3.c')"><div class="sub-check" id="sc-T4.3.c"></div><span class="sub-title">API endpoint GET /prc/:comuna/:zona</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE T5 -->
+    <div class="fase" data-fase="T5">
+      <div class="fase-header" onclick="toggleFase('T5')">
+        <div class="fase-dot" style="background:#1A3C5E"></div>
+        <span class="fase-name">T5 — Backend e infraestructura GPU</span>
+        <span class="fase-prog" id="prog-T5"></span>
+        <span class="fase-toggle" id="ftog-T5">▼</span>
+      </div>
+      <div class="tareas" id="tareas-T5">
+        <div class="tarea" data-id="T5.1" data-rama="tec" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('T5.1')">
+            <div class="check" onclick="cycleEstado(event,'T5.1')"></div>
+            <span class="tarea-title">T5.1 API REST del pipeline ML en Modal.com</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T5.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T5.1.a')"><div class="sub-check" id="sc-T5.1.a"></div><span class="sub-title">Endpoint POST /analyze que orquesta los 4 pasos del pipeline</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T5.1.b')"><div class="sub-check" id="sc-T5.1.b"></div><span class="sub-title">Autenticación con API key entre Worker y servidor GPU</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T5.1.c')"><div class="sub-check" id="sc-T5.1.c"></div><span class="sub-title">Manejo de cold start y timeout</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="T5.2" data-rama="tec" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('T5.2')">
+            <div class="check" onclick="cycleEstado(event,'T5.2')"></div>
+            <span class="tarea-title">T5.2 Cloudflare Workers — gateway y orquestación</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-T5.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'T5.2.a')"><div class="sub-check" id="sc-T5.2.a"></div><span class="sub-title">Worker recibe archivo, sube a R2, llama API GPU</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T5.2.b')"><div class="sub-check" id="sc-T5.2.b"></div><span class="sub-title">Polling / webhook de resultado asíncrono</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'T5.2.c')"><div class="sub-check" id="sc-T5.2.c"></div><span class="sub-title">Persistencia del resultado en D1 + KV</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body-tec -->
+</div><!-- /rama-tec -->
+
+<!-- RAMA FUNCIONAL -->
+<div class="rama" data-rama="fun" id="rama-fun">
+  <div class="rama-header rama-fun" onclick="toggleRama('fun')">
+    <span class="rama-icon">🎯</span>
+    <span class="rama-title">Rama Funcional — Producto + UX + Normativa</span>
+    <span class="rama-count" id="count-fun"></span>
+    <span class="rama-toggle" id="toggle-fun">▼</span>
+  </div>
+  <div id="body-fun">
+
+    <!-- FASE F1 -->
+    <div class="fase" data-fase="F1">
+      <div class="fase-header" onclick="toggleFase('F1')">
+        <div class="fase-dot" style="background:#4A3580"></div>
+        <span class="fase-name">F1 — Motor normativo OGUC/LGUC/PRC</span>
+        <span class="fase-prog" id="prog-F1"></span>
+        <span class="fase-toggle" id="ftog-F1">▼</span>
+      </div>
+      <div class="tareas" id="tareas-F1">
+        <div class="tarea" data-id="F1.1" data-rama="fun" data-estado="done">
+          <div class="tarea-head" onclick="toggleSub('F1.1')">
+            <div class="check done" onclick="cycleEstado(event,'F1.1')">✓</div>
+            <span class="tarea-title done">F1.1 Motor de verificación — 27 tests OGUC (Ñuñoa)</span>
+            <span class="badge badge-done">Completado</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F1.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.1.a')"><div class="sub-check done" id="sc-F1.1.a">✓</div><span class="sub-title done">27/27 tests pasando en Ñuñoa</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.1.b')"><div class="sub-check done" id="sc-F1.1.b">✓</div><span class="sub-title done">Sistema de normativa por comuna (SelectorComuna)</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F1.2" data-rama="fun" data-estado="prog">
+          <div class="tarea-head" onclick="toggleSub('F1.2')">
+            <div class="check progress" onclick="cycleEstado(event,'F1.2')">◑</div>
+            <span class="tarea-title">F1.2 Prompt estructurado Claude para análisis normativo</span>
+            <span class="badge badge-prog">En progreso</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F1.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.2.a')"><div class="sub-check done" id="sc-F1.2.a">✓</div><span class="sub-title done">System prompt + 3 bloques (contexto/métricas/normativa)</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.2.b')"><div class="sub-check done" id="sc-F1.2.b">✓</div><span class="sub-title done">JSON de output con articulo, resultado, margen, dato_faltante</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.2.c')"><div class="sub-check" id="sc-F1.2.c"></div><span class="sub-title">Conectar prompt con métricas reales del extractor</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.2.d')"><div class="sub-check" id="sc-F1.2.d"></div><span class="sub-title">Validar con 5 expedientes reales de Ñuñoa</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F1.3" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F1.3')">
+            <div class="check" onclick="cycleEstado(event,'F1.3')"></div>
+            <span class="tarea-title">F1.3 Expansión a nuevas comunas (Santiago, Providencia, Las Condes)</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F1.3">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.3.a')"><div class="sub-check" id="sc-F1.3.a"></div><span class="sub-title">Levantar PRC de cada comuna desde DOM o MBN</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.3.b')"><div class="sub-check" id="sc-F1.3.b"></div><span class="sub-title">Estructurar parámetros por zona en tabla PostgreSQL</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.3.c')"><div class="sub-check" id="sc-F1.3.c"></div><span class="sub-title">Tests de regresión por comuna</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F1.4" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F1.4')">
+            <div class="check" onclick="cycleEstado(event,'F1.4')"></div>
+            <span class="tarea-title">F1.4 Cobertura LGUC — artículos de uso de suelo y densidad</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F1.4">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.4.a')"><div class="sub-check" id="sc-F1.4.a"></div><span class="sub-title">Mapear artículos LGUC relevantes por tipo de proyecto</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F1.4.b')"><div class="sub-check" id="sc-F1.4.b"></div><span class="sub-title">Integrar en el motor de selección dinámica de artículos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE F2 -->
+    <div class="fase" data-fase="F2">
+      <div class="fase-header" onclick="toggleFase('F2')">
+        <div class="fase-dot" style="background:#0F6E56"></div>
+        <span class="fase-name">F2 — Informe de cumplimiento + UX</span>
+        <span class="fase-prog" id="prog-F2"></span>
+        <span class="fase-toggle" id="ftog-F2">▼</span>
+      </div>
+      <div class="tareas" id="tareas-F2">
+        <div class="tarea" data-id="F2.1" data-rama="fun" data-estado="done">
+          <div class="tarea-head" onclick="toggleSub('F2.1')">
+            <div class="check done" onclick="cycleEstado(event,'F2.1')">✓</div>
+            <span class="tarea-title done">F2.1 Diseño institucional chileno y rediseño visual</span>
+            <span class="badge badge-done">Completado</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F2.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.1.a')"><div class="sub-check done" id="sc-F2.1.a">✓</div><span class="sub-title done">Paleta y tipografía institucional</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.1.b')"><div class="sub-check done" id="sc-F2.1.b">✓</div><span class="sub-title done">Deploy en archicheck-xi.vercel.app</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F2.2" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F2.2')">
+            <div class="check" onclick="cycleEstado(event,'F2.2')"></div>
+            <span class="tarea-title">F2.2 Informe por artículo con semáforo y margen numérico</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F2.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.2.a')"><div class="sub-check" id="sc-F2.2.a"></div><span class="sub-title">Componente React por verificación (verde/amarillo/rojo)</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.2.b')"><div class="sub-check" id="sc-F2.2.b"></div><span class="sub-title">Barra de margen proporcional al valor exigido</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.2.c')"><div class="sub-check" id="sc-F2.2.c"></div><span class="sub-title">Ordenamiento por criticidad (no_cumple → no_verificable → cumple)</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.2.d')"><div class="sub-check" id="sc-F2.2.d"></div><span class="sub-title">Panel de advertencias del plano</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F2.3" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F2.3')">
+            <div class="check" onclick="cycleEstado(event,'F2.3')"></div>
+            <span class="tarea-title">F2.3 Exportación del informe (PDF descargable)</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F2.3">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.3.a')"><div class="sub-check" id="sc-F2.3.a"></div><span class="sub-title">Generación PDF del informe con firma y fecha</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F2.3.b')"><div class="sub-check" id="sc-F2.3.b"></div><span class="sub-title">Historial de análisis por expediente</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE F3 -->
+    <div class="fase" data-fase="F3">
+      <div class="fase-header" onclick="toggleFase('F3')">
+        <div class="fase-dot" style="background:#7A4200"></div>
+        <span class="fase-name">F3 — Gestión de usuarios y expedientes</span>
+        <span class="fase-prog" id="prog-F3"></span>
+        <span class="fase-toggle" id="ftog-F3">▼</span>
+      </div>
+      <div class="tareas" id="tareas-F3">
+        <div class="tarea" data-id="F3.1" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F3.1')">
+            <div class="check" onclick="cycleEstado(event,'F3.1')"></div>
+            <span class="tarea-title">F3.1 Autenticación y roles (arquitecto / revisor / admin)</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F3.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F3.1.a')"><div class="sub-check" id="sc-F3.1.a"></div><span class="sub-title">Login con Clerk o Auth.js</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F3.1.b')"><div class="sub-check" id="sc-F3.1.b"></div><span class="sub-title">Roles y permisos por organización</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F3.2" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F3.2')">
+            <div class="check" onclick="cycleEstado(event,'F3.2')"></div>
+            <span class="tarea-title">F3.2 Dashboard de expedientes por proyecto</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F3.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F3.2.a')"><div class="sub-check" id="sc-F3.2.a"></div><span class="sub-title">Lista de proyectos con estado y comuna</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F3.2.b')"><div class="sub-check" id="sc-F3.2.b"></div><span class="sub-title">Historial de análisis por expediente con diff entre versiones</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE F4 -->
+    <div class="fase" data-fase="F4">
+      <div class="fase-header" onclick="toggleFase('F4')">
+        <div class="fase-dot" style="background:#1E6B3A"></div>
+        <span class="fase-name">F4 — Modelo de negocio y GTM</span>
+        <span class="fase-prog" id="prog-F4"></span>
+        <span class="fase-toggle" id="ftog-F4">▼</span>
+      </div>
+      <div class="tareas" id="tareas-F4">
+        <div class="tarea" data-id="F4.1" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F4.1')">
+            <div class="check" onclick="cycleEstado(event,'F4.1')"></div>
+            <span class="tarea-title">F4.1 Pricing y plan de cobro (análisis por crédito o suscripción)</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F4.1">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F4.1.a')"><div class="sub-check" id="sc-F4.1.a"></div><span class="sub-title">Definir modelo: pago por análisis vs. suscripción mensual</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F4.1.b')"><div class="sub-check" id="sc-F4.1.b"></div><span class="sub-title">Integración Klap o Stripe para cobro</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F4.2" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F4.2')">
+            <div class="check" onclick="cycleEstado(event,'F4.2')"></div>
+            <span class="tarea-title">F4.2 Piloto con estudios de arquitectura en Santiago</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F4.2">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F4.2.a')"><div class="sub-check" id="sc-F4.2.a"></div><span class="sub-title">3 estudios piloto con acceso gratuito a cambio de feedback</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F4.2.b')"><div class="sub-check" id="sc-F4.2.b"></div><span class="sub-title">Métricas de precisión vs. revisión manual del DOM</span></div>
+          </div>
+        </div>
+        <div class="tarea" data-id="F4.3" data-rama="fun" data-estado="todo">
+          <div class="tarea-head" onclick="toggleSub('F4.3')">
+            <div class="check" onclick="cycleEstado(event,'F4.3')"></div>
+            <span class="tarea-title">F4.3 Canal DOM / municipalidades (B2G)</span>
+            <span class="badge badge-todo">Por hacer</span>
+            <span class="tarea-expand">▸</span>
+          </div>
+          <div class="subtareas hidden" id="sub-F4.3">
+            <div class="subtarea" onclick="toggleSubCheck(event,'F4.3.a')"><div class="sub-check" id="sc-F4.3.a"></div><span class="sub-title">Propuesta de valor para directores DOM</span></div>
+            <div class="subtarea" onclick="toggleSubCheck(event,'F4.3.b')"><div class="sub-check" id="sc-F4.3.b"></div><span class="sub-title">Adaptación del informe al formato de observaciones DOM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body-fun -->
+</div><!-- /rama-fun -->
+
+</div><!-- /view-roadmap -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- VISTA KANBAN -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="view-kanban" class="hidden">
+  <div class="kanban" id="kanban-board"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- VISTA STATS -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="view-stats" class="hidden">
+  <div class="stats" id="stats-board"></div>
+  <div id="stats-detail"></div>
+</div>
+
+</main>
+
+<script>
+// ── ESTADO ────────────────────────────────────────────────────
+let estados = {};
+let subchecks = {};
+let fasesOpen = {};
+let ramasOpen = { tec: true, fun: true };
+let currentFilter = { rama: 'all', estado: 'all' };
+
+function initEstados() {
+  document.querySelectorAll('.tarea').forEach(t => {
+    const id = t.dataset.id;
+    estados[id] = t.dataset.estado;
+  });
+  document.querySelectorAll('.sub-check').forEach(s => {
+    subchecks[s.id] = s.classList.contains('done');
+  });
+  document.querySelectorAll('.fase').forEach(f => {
+    fasesOpen[f.dataset.fase] = true;
+  });
+}
+
+// ── CICLO DE ESTADO ───────────────────────────────────────────
+const CICLO = ['todo','prog','done','block'];
+const LABELS = { todo:'Por hacer', prog:'En progreso', done:'Completado', block:'Bloqueado' };
+const BADGE_CLS = { todo:'badge-todo', prog:'badge-prog', done:'badge-done', block:'badge-block' };
+const CHECK_CONTENT = { todo:'', prog:'◑', done:'✓', block:'✕' };
+const CHECK_CLS = { todo:'', prog:'progress', done:'done', block:'progress' };
+
+function cycleEstado(e, id) {
+  e.stopPropagation();
+  const cur = estados[id] || 'todo';
+  const next = CICLO[(CICLO.indexOf(cur)+1) % CICLO.length];
+  estados[id] = next;
+  const tarea = document.querySelector(`[data-id="${id}"]`);
+  if (!tarea) return;
+  tarea.dataset.estado = next;
+  const check = tarea.querySelector('.check');
+  check.className = 'check ' + (CHECK_CLS[next]||'');
+  check.textContent = CHECK_CONTENT[next];
+  const badge = tarea.querySelector('.badge');
+  badge.className = 'badge ' + BADGE_CLS[next];
+  badge.textContent = LABELS[next];
+  const title = tarea.querySelector('.tarea-title');
+  title.classList.toggle('done', next==='done');
+  updateAll();
+}
+
+function toggleSubCheck(e, id) {
+  const el = document.getElementById('sc-'+id);
+  if (!el) return;
+  subchecks[id] = !subchecks[id];
+  el.classList.toggle('done', subchecks[id]);
+  el.textContent = subchecks[id] ? '✓' : '';
+  const span = el.nextElementSibling;
+  if (span) span.classList.toggle('done', subchecks[id]);
+}
+
+// ── TOGGLE VISIBILIDAD ────────────────────────────────────────
+function toggleSub(id) {
+  const el = document.getElementById('sub-'+id);
+  if (!el) return;
+  const open = el.classList.toggle('hidden');
+  const expand = document.querySelector(`[data-id="${id}"] .tarea-expand`);
+  if (expand) expand.textContent = el.classList.contains('hidden') ? '▸' : '▾';
+}
+
+function toggleFase(id) {
+  const el = document.getElementById('tareas-'+id);
+  if (!el) return;
+  el.classList.toggle('hidden');
+  const tog = document.getElementById('ftog-'+id);
+  if (tog) tog.textContent = el.classList.contains('hidden') ? '▶' : '▼';
+}
+
+function toggleRama(r) {
+  const body = document.getElementById('body-'+r);
+  if (!body) return;
+  ramasOpen[r] = !ramasOpen[r];
+  body.classList.toggle('hidden', !ramasOpen[r]);
+  document.getElementById('toggle-'+r).textContent = ramasOpen[r] ? '▼' : '▶';
+}
+
+function expandAll() {
+  document.querySelectorAll('.subtareas').forEach(el=>el.classList.remove('hidden'));
+  document.querySelectorAll('.tarea-expand').forEach(el=>el.textContent='▾');
+}
+function collapseAll() {
+  document.querySelectorAll('.subtareas').forEach(el=>el.classList.add('hidden'));
+  document.querySelectorAll('.tarea-expand').forEach(el=>el.textContent='▸');
+}
+
+// ── FILTROS ───────────────────────────────────────────────────
+function filterRama(v) {
+  currentFilter.rama = v;
+  applyFilters();
+}
+function filterEstado(v) {
+  currentFilter.estado = v;
+  applyFilters();
+}
+function applyFilters() {
+  document.querySelectorAll('.tarea').forEach(t => {
+    const matchRama   = currentFilter.rama   === 'all' || t.dataset.rama   === currentFilter.rama;
+    const matchEstado = currentFilter.estado === 'all' || t.dataset.estado === currentFilter.estado;
+    t.style.display = (matchRama && matchEstado) ? '' : 'none';
+  });
+  document.querySelectorAll('.rama').forEach(r => {
+    const show = currentFilter.rama === 'all' || r.dataset.rama === currentFilter.rama;
+    r.style.display = show ? '' : 'none';
+  });
+}
+
+// ── PROGRESO ──────────────────────────────────────────────────
+function updateAll() {
+  updateProgress();
+  updateFaseProgress();
+  updateRamaCounts();
+  if (!document.getElementById('view-kanban').classList.contains('hidden')) renderKanban();
+  if (!document.getElementById('view-stats').classList.contains('hidden')) renderStats();
+}
+
+function updateProgress() {
+  const all  = Object.keys(estados);
+  const done = all.filter(k => estados[k]==='done').length;
+  const pct  = all.length ? Math.round(done/all.length*100) : 0;
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = `${done}/${all.length} completadas (${pct}%)`;
+}
+
+function updateFaseProgress() {
+  document.querySelectorAll('.fase').forEach(fase => {
+    const fid = fase.dataset.fase;
+    const tareas = fase.querySelectorAll('.tarea');
+    const total = tareas.length;
+    const done  = [...tareas].filter(t=>estados[t.dataset.id]==='done').length;
+    const prog  = [...tareas].filter(t=>estados[t.dataset.id]==='prog').length;
+    const el = document.getElementById('prog-'+fid);
+    if (el) el.textContent = `${done}/${total} ✓  ${prog>0?prog+' ⊙':''}`;
+  });
+}
+
+function updateRamaCounts() {
+  ['tec','fun'].forEach(r => {
+    const tareas = document.querySelectorAll(`.tarea[data-rama="${r}"]`);
+    const done   = [...tareas].filter(t=>estados[t.dataset.id]==='done').length;
+    const el = document.getElementById('count-'+r);
+    if (el) el.textContent = `${done}/${tareas.length} completadas`;
+  });
+}
+
+// ── TABS ──────────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    const names=['roadmap','kanban','stats'];
+    t.classList.toggle('active', names[i]===name);
+  });
+  document.getElementById('view-roadmap').classList.toggle('hidden', name!=='roadmap');
+  document.getElementById('view-kanban').classList.toggle('hidden',  name!=='kanban');
+  document.getElementById('view-stats').classList.toggle('hidden',   name!=='stats');
+  if (name==='kanban') renderKanban();
+  if (name==='stats')  renderStats();
+}
+
+// ── KANBAN ────────────────────────────────────────────────────
+function renderKanban() {
+  const cols = {
+    todo:  { label:'Por hacer',    color:'#888780', cards:[] },
+    prog:  { label:'En progreso',  color:'#BA7517', cards:[] },
+    done:  { label:'Completado',   color:'#1E6B3A', cards:[] },
+    block: { label:'Bloqueado',    color:'#8B1E1E', cards:[] },
+  };
+  document.querySelectorAll('.tarea').forEach(t => {
+    const id    = t.dataset.id;
+    const est   = estados[id] || 'todo';
+    const rama  = t.dataset.rama;
+    const title = t.querySelector('.tarea-title').textContent;
+    cols[est].cards.push({ id, title, rama });
+  });
+  const board = document.getElementById('kanban-board');
+  board.innerHTML = Object.entries(cols).map(([k,col])=>`
+    <div class="col">
+      <div class="col-header">
+        <div class="col-dot" style="background:${col.color}"></div>
+        ${col.label} <span style="margin-left:auto;font-size:11px">${col.cards.length}</span>
+      </div>
+      ${col.cards.map(c=>`
+        <div class="kcard">
+          <div class="kcard-title">${c.title}</div>
+          <div class="kcard-rama ${c.rama}">${c.rama==='tec'?'⚙️ Técnica':'🎯 Funcional'}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+// ── STATS ─────────────────────────────────────────────────────
+function renderStats() {
+  const all   = Object.values(estados);
+  const done  = all.filter(e=>e==='done').length;
+  const prog  = all.filter(e=>e==='prog').length;
+  const todo  = all.filter(e=>e==='todo').length;
+  const block = all.filter(e=>e==='block').length;
+  const pct   = all.length ? Math.round(done/all.length*100) : 0;
+  document.getElementById('stats-board').innerHTML = `
+    <div class="stat"><div class="stat-num" style="color:var(--teal)">${pct}%</div><div class="stat-label">Completado</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--verde)">${done}</div><div class="stat-label">Completadas</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--amber)">${prog}</div><div class="stat-label">En progreso</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--gris)">${todo}</div><div class="stat-label">Por hacer</div></div>
+  `;
+
+  const fases = {};
+  document.querySelectorAll('.fase').forEach(f=>{
+    const fid = f.dataset.fase;
+    const tareas = f.querySelectorAll('.tarea');
+    const d = [...tareas].filter(t=>estados[t.dataset.id]==='done').length;
+    const p = [...tareas].filter(t=>estados[t.dataset.id]==='prog').length;
+    const ttl = tareas.length;
+    const nombre = f.querySelector('.fase-name').textContent;
+    fases[fid] = { nombre, d, p, ttl };
+  });
+
+  document.getElementById('stats-detail').innerHTML = `
+    <div style="margin-top:20px">
+      ${Object.entries(fases).map(([id,f])=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--borde)">
+          <span style="font-size:12px;font-weight:600;color:var(--azul);width:40px">${id}</span>
+          <span style="font-size:13px;flex:1">${f.nombre}</span>
+          <div style="width:180px;background:#E0DDD5;border-radius:99px;height:7px;overflow:hidden">
+            <div style="height:100%;width:${f.ttl?Math.round(f.d/f.ttl*100):0}%;background:var(--teal);border-radius:99px"></div>
+          </div>
+          <span style="font-size:12px;color:var(--gris);width:60px;text-align:right">${f.d}/${f.ttl}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ── EXPORT CSV ────────────────────────────────────────────────
+function exportCSV() {
+  let csv = 'ID,Rama,Título,Estado\n';
+  document.querySelectorAll('.tarea').forEach(t => {
+    const id    = t.dataset.id;
+    const rama  = t.dataset.rama === 'tec' ? 'Técnica' : 'Funcional';
+    const title = t.querySelector('.tarea-title').textContent.trim().replace(/,/g,'');
+    const est   = LABELS[estados[id]||'todo'];
+    csv += `${id},${rama},"${title}",${est}\n`;
+  });
+  const blob = new Blob([csv], { type:'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'archicheck_roadmap.csv';
+  a.click();
+}
+
+// ── PERSISTENCIA localStorage ─────────────────────────────────
+function saveState() {
+  try {
+    localStorage.setItem('ac_estados', JSON.stringify(estados));
+    localStorage.setItem('ac_subchecks', JSON.stringify(subchecks));
+  } catch(e){}
+}
+function loadState() {
+  try {
+    const e = localStorage.getItem('ac_estados');
+    const s = localStorage.getItem('ac_subchecks');
+    if (e) {
+      const saved = JSON.parse(e);
+      Object.entries(saved).forEach(([id,est]) => {
+        const tarea = document.querySelector(`[data-id="${id}"]`);
+        if (!tarea || !CICLO.includes(est)) return;
+        estados[id] = est;
+        tarea.dataset.estado = est;
+        const check = tarea.querySelector('.check');
+        check.className = 'check '+(CHECK_CLS[est]||'');
+        check.textContent = CHECK_CONTENT[est];
+        const badge = tarea.querySelector('.badge');
+        badge.className = 'badge '+BADGE_CLS[est];
+        badge.textContent = LABELS[est];
+        const title = tarea.querySelector('.tarea-title');
+        title.classList.toggle('done', est==='done');
+      });
+    }
+    if (s) {
+      const saved = JSON.parse(s);
+      Object.entries(saved).forEach(([id,val]) => {
+        const el = document.getElementById('sc-'+id);
+        if (!el) return;
+        subchecks[id] = val;
+        el.classList.toggle('done', val);
+        el.textContent = val ? '✓' : '';
+        const span = el.nextElementSibling;
+        if (span) span.classList.toggle('done', val);
+      });
+    }
+  } catch(e){}
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+initEstados();
+loadState();
+updateAll();
+
+// Auto-save cada vez que cambia algo
+document.addEventListener('click', ()=>{ saveState(); updateAll(); });
+</script>
+</body>
+</html>
